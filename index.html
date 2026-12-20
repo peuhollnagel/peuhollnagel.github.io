@@ -91,7 +91,7 @@ nav .links a:hover,nav .links a:focus-visible{background:var(--ink);color:var(--
     <div class="bottom">
       <p class="bio">Atuo como estagiário no desenvolvimento do GFS, o sistema financeiro do <strong>SEBRAE Bahia</strong>, e curso Engenharia de Software na UCSal. Tenho foco em back-end e APIs com Laravel. Em paralelo, estudo IA aplicada (RAG e agentes) e me preparo para a certificação AWS Cloud Practitioner.</p>
       <div class="cta">
-        <a class="btn pri" href="#contato">Falar comigo ↘</a>
+        <a class="btn pri" href="#contato">Entrar em contato ↘</a>
         <a class="btn" href="https://www.linkedin.com/in/pedrovboha" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/peuhollnagel" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -123,7 +123,7 @@ nav .links a:hover,nav .links a:focus-visible{background:var(--ink);color:var(--
         <h2>SEBRAE<br>Bahia</h2>
         <div class="meta mono"><span>estagiário de engenharia de software</span><span>mai/2026 — atual</span></div>
       </div>
-      <p>Faço parte do time do GFS, o sistema financeiro do SEBRAE Bahia. Trabalho com Laravel, Vue.js e Docker, com bancos MySQL e SQL Server, numa equipe Scrum que usa Git/GitLab no fluxo develop → homologação → produção.</p>
+      <p>Integro a equipe de desenvolvimento do GFS, o sistema financeiro do SEBRAE Bahia. Atuo com Laravel, Vue.js e Docker, utilizando bancos de dados MySQL e SQL Server, com metodologia Scrum e versionamento em Git/GitLab no fluxo develop → homologação → produção.</p>
     </div>
     <h3 class="impl">O que implementei no GFS</h3>
     <ul class="rows" id="rows"></ul>
@@ -200,7 +200,6 @@ nav .links a:hover,nav .links a:focus-visible{background:var(--ink);color:var(--
 .courses span{font-size:13px;color:var(--mute);text-align:right;flex:none;max-width:45%}
 .courses .on{background:var(--ye);padding:2px 8px;border-radius:6px;color:#0e0e0f}
 @media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:440px){.school .ends span:nth-child(2){display:none}}
 </style>
 <section class="band" id="formacao">
   <div class="wrap">
@@ -210,8 +209,9 @@ nav .links a:hover,nav .links a:focus-visible{background:var(--ink);color:var(--
         <span class="mono" style="font-size:13px">Bacharelado · UCSal</span>
         <h3>Engenharia de Software</h3>
         <div class="big" id="pctEdu">—</div>
+        <span class="mono" style="font-size:13px">do curso concluído</span>
         <div class="tr"><i id="barEdu"></i></div>
-        <div class="ends mono"><span>fev/2023</span><span>do curso concluído</span><span>nov/2027</span></div>
+        <div class="ends mono"><span>fev/2023</span><span>nov/2027</span></div>
       </div>
       <ul class="courses" id="cursos"></ul>
     </div>
@@ -251,32 +251,32 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   const root = document.documentElement;
 
   const feitos = [
-    ['Controle de acesso', 'Middlewares no back-end e regras no front-end para cada usuário ver só os próprios registros.', 'segurança'],
-    ['Registro de acessos', 'Log de cada acesso com IP e sistema operacional, exibido na área do usuário.', 'segurança'],
-    ['Alerta de login', 'E-mail para o usuário quando há 3 tentativas de senha errada na conta dele.', 'segurança'],
-    ['Minha Conta', 'Processos do usuário, histórico de ações e notificações que ele liga ou desliga por tipo.', 'full-stack'],
-    ['Planilhas Excel', 'Todas as exportações do sistema saíram das views Blade para Laravel Excel e PhpSpreadsheet, com estilo padronizado.', 'back-end'],
-    ['Controle de versões', 'Modal em Vue.js para acompanhar as versões do sistema.', 'front-end'],
-    ['Vídeos', 'Vídeos de treinamento para funcionários e apresentações de entregas às gerências, feitos com Claude e HyperFrames.', 'conteúdo']
+    ['Controle de acesso', 'Middlewares no back-end e regras no front-end que restringem a visualização de cada usuário aos próprios registros.', 'segurança'],
+    ['Registro de acessos', 'Histórico de acessos ao sistema, com IP e sistema operacional, disponível para consulta na área do usuário.', 'segurança'],
+    ['Alerta de login', 'Envio de notificação por e-mail ao usuário após três tentativas de login com senha incorreta em sua conta.', 'segurança'],
+    ['Minha Conta', 'Área com os processos do usuário, o histórico de ações e a configuração de notificações, que podem ser ativadas ou desativadas por tipo.', 'full-stack'],
+    ['Planilhas Excel', 'Migração de todas as exportações do sistema das views Blade para Laravel Excel e PhpSpreadsheet, com formatação padronizada.', 'back-end'],
+    ['Controle de versões', 'Modelagem das tabelas no banco de dados, back-end em Laravel e modal em Vue.js para o acompanhamento das versões do sistema.', 'full-stack'],
+    ['Vídeos', 'Produção de vídeos de treinamento para colaboradores e de apresentações das entregas às gerências, com Claude e HyperFrames.', 'conteúdo']
   ];
 
   const projetos = [
-    { c:'c3', t:'RAG + agente', m:'Python · OpenAI API · Ollama', d:'RAG feito do zero com a API da OpenAI e um agente com modelo local que lê um cofre do Obsidian e gera quizzes com as notas.', b:'IA aplicada',
+    { c:'c3', t:'RAG + agente', m:'Python · OpenAI API · Ollama', d:'RAG desenvolvido do zero com a API da OpenAI e agente com modelo local que lê um cofre do Obsidian e gera quizzes a partir das notas.', b:'IA aplicada',
       svg:'<svg viewBox="0 0 80 80" fill="none" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h30l12 12v36H14z"/><path d="M44 8v12h12M22 30h22M22 38h16M22 46h12"/><circle cx="54" cy="56" r="10"/><path d="M61 63l9 9"/></svg>' },
-    { c:'c5', t:'ISS por e-mail', m:'Python · APIs REST · SMTP', d:'Script que consulta a posição da Estação Espacial Internacional e me manda um e-mail quando ela está passando sobre a minha cidade à noite.', b:'100 Days of Code · Angela Yu',
+    { c:'c5', t:'ISS por e-mail', m:'Python · APIs REST · SMTP', d:'Script que consulta a posição da Estação Espacial Internacional e envia um e-mail de aviso quando ela passa sobre a cidade durante a noite.', b:'100 Days of Code · Angela Yu',
       svg:'<svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="30" width="16" height="12" rx="2"/><path d="M8 24h18v24H8zM54 24h18v24H54zM26 36h6M48 36h6M17 24v24M63 24v24M40 30v-8M36 22h8"/><path d="M22 58h36v16H22z"/><path d="M22 58l18 10 18-10"/></svg>' },
-    { c:'c1', t:'Odontologia', m:'Laravel · Vue.js', d:'Sistema de gestão de pacientes, com página própria para cada paciente e odontograma.', b:'feito com Claude Code',
+    { c:'c1', t:'Odontologia', m:'Laravel · Vue.js', d:'Sistema de gestão de pacientes, com página individual para cada paciente e odontograma.', b:'desenvolvido com Claude Code',
       svg:'<svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 10c-9 0-15 7-15 16 0 7 3 11 5 18 2 8 3 26 10 26 5 0 5-15 12-15s7 15 12 15c7 0 8-18 10-26 2-7 5-11 5-18 0-9-6-16-15-16-5 0-8 3-12 3s-7-3-12-3z"/><path d="M30 22c-4 0-7 3-7 7"/></svg>' },
-    { c:'c2', t:'Brain', m:'Laravel · Vue.js · agentes de IA', d:'Desenvolvido num fluxo em que agentes de IA abrem pull requests e eu reviso cada um. Próximo passo: um agente com RAG que responde sobre os dados do usuário.', b:'feito com Claude Code',
+    { c:'c2', t:'Brain', m:'Laravel · Vue.js · agentes de IA', d:'Desenvolvido em um fluxo no qual agentes de IA abrem pull requests revisados por mim. Próxima etapa: um agente com RAG capaz de responder sobre os dados do usuário.', b:'desenvolvido com Claude Code',
       svg:'<svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="40" cy="14" r="6"/><circle cx="14" cy="40" r="6"/><circle cx="66" cy="40" r="6"/><circle cx="26" cy="66" r="6"/><circle cx="56" cy="66" r="6"/><circle cx="40" cy="40" r="8"/><path d="M40 20v12M20 40h12M48 40h12M32 46l-4 14M48 46l4 14"/></svg>' },
-    { c:'c4', t:'Mais no GitHub →', m:'github.com/peuhollnagel', d:'Projetos da faculdade e estudos com PHP, Java e Python.', href:'https://github.com/peuhollnagel' }
+    { c:'c4', t:'Mais no GitHub →', m:'github.com/peuhollnagel', d:'Projetos acadêmicos e estudos com PHP, Java e Python.', href:'https://github.com/peuhollnagel' }
   ];
 
   const tech = ['PHP','Laravel','Vue.js','Docker','MySQL','SQL Server','Git','Python','Java','RAG','MCP','AWS'];
   const groups = [
     ['back-end','PHP, Laravel, Java, Python, SQL (MySQL e SQL Server)'],
     ['front-end','Vue.js, JavaScript, HTML e CSS'],
-    ['infra e ferramentas','Docker, Git, GitLab, Linux e AWS (estudando)'],
+    ['infra e ferramentas','Docker, Git, GitLab, Linux e AWS (em estudo)'],
     ['IA aplicada','APIs de LLMs, RAG, agentes, MCP e Claude Code']
   ];
 
