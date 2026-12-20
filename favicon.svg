@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e0e0f"/><text x="31" y="43" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="900" font-size="30" letter-spacing="-2" fill="#ffffff">PH</text><circle cx="51" cy="13" r="4.5" fill="#ff6b2c"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Monograma "PH" em preto sobre o roxo dos cards -->
+  <rect width="64" height="64" rx="16" fill="#9d7dff"/>
+  <g fill="#0e0e0f">
+    <path fill-rule="evenodd" d="M10 18h11a9.5 9.5 0 0 1 0 19h-4v9h-7zM17 24.5v6h3.5a3 3 0 0 0 0-6z"/>
+    <path d="M33 18h7v10.5h7V18h7v28h-7V35h-7v11h-7z"/>
+  </g>
+</svg>

@@ -216,12 +216,11 @@ nav:has(.mnav:popover-open:not(.closing)) .menu-btn .bars i:last-child{translate
 /* ---------- stack ---------- */
 .stackband{padding-block:clamp(40px,6vw,80px);padding-inline:var(--gut);border-block:2px solid var(--ink);overflow:hidden}
 .marquee{display:flex;width:max-content;margin-inline:calc(-1*var(--gut));animation:mq 38s linear infinite}
-.marquee span{font:800 clamp(40px,4.6vw,60px)/1 "Geist",sans-serif;letter-spacing:-.05em;text-transform:uppercase;padding-inline:.35em;white-space:nowrap;display:flex;align-items:center;gap:.7em}
+.marquee span{font:800 clamp(40px,3.6vw,48px)/1 "Geist",sans-serif;letter-spacing:-.05em;text-transform:uppercase;padding-inline:.35em;white-space:nowrap;display:flex;align-items:center;gap:.7em}
 .marquee span::after{content:"";width:.32em;height:.32em;border-radius:50%;background:var(--or);margin-left:.35em}
 .marquee span:nth-child(3n+2)::after{background:var(--vi)}
 .marquee span:nth-child(3n)::after{background:var(--gr)}
 @keyframes mq{to{transform:translateX(-50%)}}
-.stackband:hover .marquee{animation-play-state:paused}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 40px;margin-top:clamp(36px,5vw,56px)}
 .groups h3{font:500 13px "Geist Mono",monospace;letter-spacing:0;color:var(--mute);margin-bottom:12px}
 .groups p{font-size:18px;line-height:1.5;font-weight:500;letter-spacing:-.01em}
