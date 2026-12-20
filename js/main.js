@@ -99,12 +99,13 @@ document.querySelectorAll('.totop').forEach(a => a.addEventListener('click', e =
 // Celular: os cards empilham como uma pilha, mas o card que está sendo lido fica sempre no mesmo lugar.
 // Em vez de cada card novo parar mais baixo, os de baixo sobem 12px por nível (até 3 níveis visíveis).
 const stackCards = [...document.querySelectorAll('.ma article')];
+const implH = document.querySelector('.impl');
 const small = matchMedia('(max-width: 700px)');
 const PEEK = 12, LEVELS = 3;
 let stackTick = 0;
 const stackFx = () => {
   stackTick = 0;
-  if (!small.matches) { stackCards.forEach(c => { c.style.transform = ''; c.dataset.ty = 0; }); return; }
+  if (!small.matches) { stackCards.forEach(c => { c.style.transform = ''; c.dataset.ty = 0; }); implH.style.transform = ''; return; }
   const T = parseFloat(getComputedStyle(stackCards[0]).top) || 0;
   // posição "natural" de cada card (sem o deslocamento que já aplicamos)
   const nat = stackCards.map(c => c.getBoundingClientRect().top - (parseFloat(c.dataset.ty) || 0));
@@ -121,6 +122,10 @@ const stackFx = () => {
     c.dataset.ty = ty;
     c.style.transform = ty ? `translateY(${ty}px)` : '';
   });
+  // No fim da seção, o título sobe junto com o último card (sem cobrir o card)
+  const last = stackCards[stackCards.length - 1];
+  const shift = Math.min(0, last.getBoundingClientRect().top - T);
+  implH.style.transform = shift ? `translateY(${shift}px)` : '';
 };
 addEventListener('scroll', () => { if (!stackTick) stackTick = requestAnimationFrame(stackFx); }, { passive: true });
 small.addEventListener('change', stackFx);
