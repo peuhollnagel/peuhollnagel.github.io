@@ -49,6 +49,18 @@ mnav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); })
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 addEventListener('pointerdown', e => { if (isOpen() && !mnav.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(); }, true);
 
+// Celular: tocar num card de projeto seleciona; tocar de novo (ou fora dele) desseleciona
+if (matchMedia('(hover: none)').matches) {
+  const projCards = [...document.querySelectorAll('article.card')];
+  projCards.forEach(card => card.addEventListener('click', () => {
+    const on = !card.classList.contains('sel');
+    projCards.forEach(c => c.classList.remove('sel'));
+    card.classList.toggle('sel', on);
+  }));
+  // pointerdown porque no iPhone o click não dispara ao tocar em áreas sem nada clicável
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('article.card')) projCards.forEach(c => c.classList.remove('sel')); });
+}
+
 // Copiar e-mail (o link principal já abre o app de e-mail)
 const copy = $('copy');
 copy.addEventListener('click', async () => {
