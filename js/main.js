@@ -105,7 +105,7 @@ const PEEK = 12, LEVELS = 3;
 let stackTick = 0;
 const stackFx = () => {
   stackTick = 0;
-  if (!small.matches) { stackCards.forEach(c => { c.style.transform = ''; c.dataset.ty = 0; }); implH.style.transform = ''; return; }
+  if (!small.matches) { stackCards.forEach(c => { c.style.transform = ''; c.dataset.ty = 0; }); navEl.classList.remove('ctx-on'); return; }
   const T = parseFloat(getComputedStyle(stackCards[0]).top) || 0;
   // posição "natural" de cada card (sem o deslocamento que já aplicamos)
   const nat = stackCards.map(c => c.getBoundingClientRect().top - (parseFloat(c.dataset.ty) || 0));
@@ -122,10 +122,9 @@ const stackFx = () => {
     c.dataset.ty = ty;
     c.style.transform = ty ? `translateY(${ty}px)` : '';
   });
-  // No fim da seção, o título sobe junto com o último card (sem cobrir o card)
+  // Título na barra: aparece quando o título da seção já saiu da tela e some quando os cards acabam
   const last = stackCards[stackCards.length - 1];
-  const shift = Math.min(0, last.getBoundingClientRect().top - T);
-  implH.style.transform = shift ? `translateY(${shift}px)` : '';
+  navEl.classList.toggle('ctx-on', implH.getBoundingClientRect().bottom < 62 && last.getBoundingClientRect().bottom > 140);
 };
 addEventListener('scroll', () => { if (!stackTick) stackTick = requestAnimationFrame(stackFx); }, { passive: true });
 small.addEventListener('change', stackFx);
