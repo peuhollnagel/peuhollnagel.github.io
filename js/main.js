@@ -70,14 +70,17 @@ const spy = () => {
 addEventListener('scroll', () => { if (!spyTick) spyTick = requestAnimationFrame(spy); }, { passive: true });
 spy();
 
-// Celular: rolando para baixo a barra vira só o botão do menu; rolando para cima ela volta
+// Celular: a partir dos projetos pessoais, rolando para baixo a barra vira só o botão do menu; rolando para cima ela volta
 // (o CSS só aplica isso em telas de até 860px)
 const navEl = document.querySelector('nav');
+const projetos = document.getElementById('projetos');
 let lastY = scrollY, navTick = 0, holdUntil = 0;
 const onNavScroll = () => {
   navTick = 0;
   const y = scrollY, d = y - lastY;
-  if (y < 140) { navEl.classList.remove('compact'); lastY = y; return; }
+  // Até chegar nos projetos pessoais a barra fica sempre inteira (com o PH e o tema)
+  const start = projetos ? projetos.getBoundingClientRect().top + y - 80 : 140;
+  if (y < start) { navEl.classList.remove('compact'); lastY = y; return; }
   if (performance.now() < holdUntil) { lastY = y; return; } // logo depois de fechar o menu, não muda a barra
   if (Math.abs(d) < 8) return; // ignora tremidas pequenas do dedo
   navEl.classList.toggle('compact', d > 0);
