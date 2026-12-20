@@ -1,0 +1,247 @@
+@font-face{font-family:"Geist";src:url(../fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(../fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* ---------- base ---------- */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#0e0e0f,#f3f3f1);--mute:light-dark(#62646b,#9c9ea5);--line:light-dark(#e7e7e4,#262628);--soft:light-dark(#f3f3f0,#18181a);--or:#ff6b2c;--vi:#9d7dff;--gr:#22b573;--ye:#ffd23f;--bl:#2b47ff;--max:1180px;--gut:max(4vw,16px);--thumb:light-dark(#c9c9c4,#3a3a3f);--thumbh:light-dark(#9d9d97,#5a5a61)}
+:root[data-tema=light]{color-scheme:light}
+:root[data-tema=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:var(--gut)}
+.wrap{max-width:var(--max);margin-inline:auto}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(40px,7vw,88px);text-transform:uppercase}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:99px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--thumbh)}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:var(--thumb) transparent}}
+
+/* ---------- animações ---------- */
+/* Nome do hero: sobe ao carregar, só com CSS */
+@keyframes rise{from{transform:translateY(105%)}}
+/* Blocos aparecem conforme entram na tela: scroll-driven animation, sem JS */
+@keyframes reveal{from{opacity:0;translate:0 26px}}
+@media (prefers-reduced-motion:no-preference){
+  /* backwards: a animação só vale até terminar; depois o texto volta a ser renderizado normal, sem camada animada (evita texto borrado) */
+  .name .ln span{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
+  .name .ln:nth-of-type(2) span{animation-delay:.1s}
+  @supports (animation-timeline:view()){
+    .rv{animation:reveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 70%}
+  }
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.rv{animation:none!important}}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font:500 15px "Geist Mono",monospace;border:1.5px solid var(--ink);background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);outline:none;transform:translateY(-2px)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover,.btn.pri:focus-visible{background:var(--or);border-color:var(--or);color:#0e0e0f}
+
+/* ---------- nav (protótipo 2: barra sólida, linha fina, botões quadrados) ---------- */
+nav{position:sticky;top:0;z-index:20;pointer-events:none}
+nav .bar{pointer-events:auto;position:relative;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:var(--gut);transition:background-color .3s,border-color .3s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+nav .me{display:flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none;transition:opacity .25s,visibility .3s}
+nav .me b{font:900 18px "Geist",sans-serif;letter-spacing:-.04em}
+nav .me i{width:8px;height:8px;border-radius:50%;background:var(--gr);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--gr) 25%,transparent)}}
+nav .me span{font:500 12px "Geist Mono",monospace;color:var(--mute)}
+nav .right{display:flex;align-items:center;gap:6px;align-self:stretch}
+nav .links{display:flex;align-self:stretch}
+nav .links a{position:relative;display:flex;align-items:center;padding:0 11px;font:500 14px "Geist Mono",monospace;color:var(--mute);text-decoration:none;transition:color .2s}
+nav .links a::before{content:"/";margin-right:1px;opacity:.45;transition:color .2s,opacity .2s}
+nav .links a::after{content:"";position:absolute;left:11px;right:11px;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+nav .links a:hover{color:var(--ink)}
+nav .links a:hover::after{transform:scaleX(.35)}
+nav .links a[aria-current]{color:var(--ink)}
+nav .links a[aria-current]::before{color:var(--or);opacity:1}
+nav .links a[aria-current]::after{transform:scaleX(1)}
+nav a:focus-visible,nav button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.theme{flex:none;align-self:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,opacity .25s,visibility .3s}
+.theme:hover{background:var(--soft);color:var(--ink)}
+.theme svg{width:17px;height:17px}
+.theme .sun{display:none}
+.theme.dark .sun{display:block}.theme.dark .moon{display:none}
+.menu-btn{display:none;align-self:center;align-items:center;gap:10px;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:500 14px "Geist Mono",monospace;cursor:pointer;transition:background .15s,color .15s,box-shadow .25s,translate .25s}
+.menu-btn:hover{background:var(--ink);color:var(--bg)}
+.menu-btn .bars{position:relative;width:14px;height:9px}
+.menu-btn .bars i{position:absolute;left:0;right:0;height:1.8px;border-radius:2px;background:currentColor;transition:translate .25s,rotate .25s}
+.menu-btn .bars i:first-child{top:0}
+.menu-btn .bars i:last-child{bottom:0}
+.menu-btn .c{display:none}
+nav:has(.mnav:popover-open) .menu-btn{background:var(--ink);color:var(--bg)}
+nav:has(.mnav:popover-open) .menu-btn .o{display:none}
+nav:has(.mnav:popover-open) .menu-btn .c{display:inline}
+nav:has(.mnav:popover-open) .menu-btn .bars i:first-child{translate:0 3.6px;rotate:45deg}
+nav:has(.mnav:popover-open) .menu-btn .bars i:last-child{translate:0 -3.6px;rotate:-45deg}
+
+/* Painel do menu: desce de baixo da barra (Popover API) */
+.mnav{pointer-events:auto;position:fixed;inset:61px 0 auto;width:auto;height:auto;max-height:calc(100dvh - 61px);margin:0;padding:6px var(--gut) 20px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);overflow-y:auto;box-shadow:0 30px 40px -30px rgb(0 0 0/.35);display:none;clip-path:inset(0 0 100% 0);transition:clip-path .35s cubic-bezier(.16,1,.3,1),overlay .35s allow-discrete,display .35s allow-discrete}
+.mnav:popover-open{display:block;clip-path:inset(0 0 -60px 0)}
+@starting-style{.mnav:popover-open{clip-path:inset(0 0 100% 0)}}
+.mnav::backdrop{background:transparent}
+.mnav .in{display:grid}
+.mnav .in a{display:flex;align-items:baseline;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line);font:700 26px/1 "Geist",sans-serif;letter-spacing:-.035em;text-decoration:none;transition:padding .25s,color .2s}
+.mnav .in a .n{font:500 12px "Geist Mono",monospace;letter-spacing:0;color:var(--mute)}
+.mnav .in a .n::before{content:"/"}
+.mnav .in a .ar{margin-left:auto;font-weight:500;font-size:20px;color:var(--mute);transition:translate .25s}
+.mnav .in a:hover,.mnav .in a:focus-visible{padding-left:12px;outline:none}
+.mnav .in a[aria-current] .n{color:var(--or)}
+.mnav .in a[aria-current] .ar{color:var(--or);translate:-4px 0}
+.mfoot{margin-top:16px}
+.mfoot .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mfoot .row a{display:grid;place-items:center;min-height:44px;border-radius:999px;background:var(--soft);font-size:13px;text-decoration:none}
+.mfoot .row a:hover,.mfoot .row a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+
+@media(max-width:1180px){nav .me span{display:none}}
+@media(max-width:860px){
+  nav .links{display:none}
+  .menu-btn{display:inline-flex}
+  /* Rolando para baixo: some o fundo da barra e fica só o botão do menu.
+     Rolando para cima, ou com o menu aberto, ela volta. */
+  nav.compact:not(:has(.mnav:popover-open)) .bar{background:transparent;border-bottom-color:transparent;pointer-events:none}
+  nav.compact:not(:has(.mnav:popover-open)) :is(.me,.theme){opacity:0;visibility:hidden}
+  nav.compact:not(:has(.mnav:popover-open)) .menu-btn{pointer-events:auto;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 10px 24px -8px rgb(0 0 0/.45)}
+}
+@media(min-width:861px){.mnav{display:none!important}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(40px,6vw,80px)}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--mute)}
+.stage{margin-top:clamp(28px,4vw,56px)}
+.name{font-size:clamp(48px,8.2vw,120px);line-height:.9;letter-spacing:-.06em;font-weight:900;text-transform:uppercase}
+.name .ln{display:inline-block;overflow:hidden;padding-bottom:.04em;vertical-align:top}
+.name .ln span{display:block}
+.hero .bottom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:clamp(28px,4vw,48px)}
+.hero .bio{font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:30em;letter-spacing:-.01em}
+.hero .bio strong{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.social{display:flex;gap:20px;justify-content:flex-end;width:100%;margin-top:6px;font-size:14px}
+.social a{color:var(--mute);text-underline-offset:4px}
+.social a:hover,.social a:focus-visible{color:var(--ink)}
+@media(max-width:860px){.hero .bottom{grid-template-columns:minmax(0,1fr)}.cta,.social{justify-content:flex-start}}
+@media(max-width:700px){.name{font-size:13vw}.name .ln{display:block}}
+
+/* ---------- experiência ---------- */
+.exp{background:var(--ink);color:var(--bg)}
+.exp .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:clamp(28px,4vw,48px);border-bottom:2px solid currentColor}
+.exp .head p{font-size:clamp(17px,1.5vw,20px);line-height:1.5;opacity:.8;max-width:32em}
+.exp .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;opacity:.7}
+.impl{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;margin:clamp(36px,5vw,56px) 0 20px}
+/* Cards do GFS */
+.ma{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ma article{display:flex;flex-direction:column;gap:10px;min-height:300px;padding:26px;transition:transform .3s cubic-bezier(.16,1,.3,1),translate .2s,box-shadow .2s}
+.ma article.w2{grid-column:span 2}
+.ma .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ma .k{font-size:13px}
+.ma h4{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1;text-transform:uppercase;margin-top:4px}
+.ma p{font-size:15px;line-height:1.5;max-width:34em}
+.ma .chips{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.ma .chips span{padding:4px 9px}
+.ma .ico{width:30px;flex:none}
+
+/* Cards do GFS: roxo do card de formação, borda preta e sombra dura clara deslocada; ícone e etiquetas */
+.ma{--card:#9d7dff;--fg:#0e0e0f;--shd:var(--bg);--lab:rgb(14 14 15/.7);--txt:rgb(14 14 15/.8);--chip:rgb(14 14 15/.07);--chipt:#0e0e0f}
+.ma article{border-radius:20px;border:2px solid #0e0e0f;background:var(--card);color:#0e0e0f;box-shadow:6px 6px 0 var(--shd)}
+.ma article:hover{translate:-3px -3px;box-shadow:9px 9px 0 var(--shd)}
+.ma{padding:0 8px 8px 0}
+.ma .k{color:var(--lab)}
+.ma p{color:var(--txt)}
+.ma .ico{width:44px;color:var(--fg)}
+.ma .chips{margin-top:auto;padding-top:14px}
+.ma .chips span{border-radius:999px;background:var(--chip);color:var(--chipt)}
+
+@media(max-width:1000px){.ma{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .exp .head{grid-template-columns:minmax(0,1fr);gap:20px}
+  .exp .meta{gap:4px 14px;margin-top:14px;font-size:13px}
+  .exp .head p{font-size:17px}
+}
+/* No celular os cards empilham ao rolar, com o card lido sempre no mesmo lugar da tela */
+@media(max-width:700px){
+  .ma{grid-template-columns:minmax(0,1fr);padding-bottom:8px}
+  /* Todos param no mesmo ponto (o texto não desce); os de baixo sobem 12px por nível e aparecem como pilha acima */
+  .ma article,.ma article.w2{grid-column:auto;position:sticky;top:120px;min-height:0;padding:24px;transition:none;box-shadow:6px 6px 0 var(--shd),0 -14px 28px -18px rgb(0 0 0/.6)}
+  }
+
+/* ---------- projetos ---------- */
+#projetos h2{margin-bottom:clamp(28px,4vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{min-height:400px;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;color:#fff;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card .m{font-size:13px;opacity:.85}
+.card h3{font-size:clamp(32px,4vw,54px);text-transform:uppercase;letter-spacing:-.05em;line-height:.88}
+.card p{font-size:16px;line-height:1.5;opacity:.92;max-width:26em}
+.card .badge{align-self:flex-start;margin-top:auto;font:500 13px "Geist Mono",monospace;padding:8px 12px;border-radius:999px;background:#fff;color:#0e0e0f}
+.card svg{position:absolute;right:24px;bottom:24px;width:96px;opacity:.95}
+.c1{background:var(--bl)}
+.c2{background:#c4125f}
+.c3{background:light-dark(#111,#232327);color:var(--ye);box-shadow:inset 0 0 0 1px light-dark(transparent,#34343a)}
+.c3 .badge{background:var(--ye)}
+.c5{background:#0f7a4f}
+.c6{background:var(--or);color:#0e0e0f}
+.c6 .badge{background:#0e0e0f;color:#fff}
+/* Card do GitHub: com número par de projetos ocupa a linha toda (faixa);
+   com número ímpar divide a última linha com o último projeto */
+.more{grid-column:1/-1;min-height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;background:var(--soft);color:var(--ink);border:2px dashed var(--line)}
+.more:nth-child(even){grid-column:auto;min-height:400px;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.more h3{font-size:clamp(28px,3.4vw,44px)}
+.more h3 + p,.more div + p{opacity:.75}
+.more:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:700px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .card{min-height:340px;padding:22px}
+  .card svg{position:static;order:3;margin-top:auto;align-self:flex-end;width:64px}
+  .card .badge{order:4;margin-top:4px}
+  .grid .more{min-height:auto;flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- stack ---------- */
+.stackband{padding-block:clamp(40px,6vw,80px);padding-inline:var(--gut);border-block:2px solid var(--ink);overflow:hidden}
+.marquee{display:flex;width:max-content;margin-inline:calc(-1*var(--gut));animation:mq 38s linear infinite}
+.marquee span{font:800 clamp(40px,4.6vw,60px)/1 "Geist",sans-serif;letter-spacing:-.05em;text-transform:uppercase;padding-inline:.35em;white-space:nowrap;display:flex;align-items:center;gap:.7em}
+.marquee span::after{content:"";width:.32em;height:.32em;border-radius:50%;background:var(--or);margin-left:.35em}
+.marquee span:nth-child(3n+2)::after{background:var(--vi)}
+.marquee span:nth-child(3n)::after{background:var(--gr)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stackband:hover .marquee{animation-play-state:paused}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 40px;margin-top:clamp(36px,5vw,56px)}
+.groups h3{font:500 13px "Geist Mono",monospace;letter-spacing:0;color:var(--mute);margin-bottom:12px}
+.groups p{font-size:18px;line-height:1.5;font-weight:500;letter-spacing:-.01em}
+
+/* ---------- formação ---------- */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);margin-top:clamp(28px,4vw,48px)}
+.school{border-radius:20px;padding:28px;background:var(--vi);color:#0e0e0f;display:flex;flex-direction:column;gap:10px;min-height:280px}
+.school .k{font-size:13px}
+.school h3{font-size:clamp(30px,3.2vw,42px);text-transform:uppercase}
+.school .big{margin-top:auto;font:900 clamp(64px,8vw,104px)/.85 "Geist",sans-serif;letter-spacing:-.06em}
+.courses{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.courses li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.courses b{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.courses span{font-size:13px;color:var(--mute);text-align:right;flex:none;max-width:45%}
+.courses .on{background:var(--ye);padding:2px 8px;border-radius:6px;color:#0e0e0f}
+@media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- contato ---------- */
+.contact{background:var(--or);color:#0e0e0f}
+.contact h2{font-size:clamp(40px,11vw,160px);line-height:.85}
+.contact .lead{margin-top:24px;font-size:clamp(18px,1.7vw,22px);max-width:28em}
+.mailrow{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px;margin-top:clamp(32px,5vw,56px);padding:clamp(18px,2.4vw,28px) 0;border-block:2px solid #0e0e0f}
+.mail{display:block;text-decoration:none;font:800 clamp(26px,5vw,68px)/1 "Geist",sans-serif;letter-spacing:-.05em;overflow-wrap:anywhere;transition:translate .3s}
+.mail:hover,.mail:focus-visible{translate:12px 0;outline:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.mail small{display:block;font:500 13px "Geist Mono",monospace;letter-spacing:0;margin-bottom:10px}
+.clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.contact .btn{border-color:rgb(14 14 15/.35);color:#0e0e0f}
+.contact .btn:hover,.contact .btn:focus-visible{background:#0e0e0f;color:var(--or)}
+footer{background:#0e0e0f;color:#a9a9a9;padding:22px var(--gut);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer a{text-decoration:none}
+footer a:hover,footer a:focus-visible{color:#fff}
