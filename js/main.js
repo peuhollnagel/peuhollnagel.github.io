@@ -102,33 +102,37 @@ document.querySelectorAll('.totop').forEach(a => a.addEventListener('click', e =
 
 
 // Celular: os cards empilham como uma pilha, mas o card que está sendo lido fica sempre no mesmo lugar.
-// Quando um card novo começa a cobrir o anterior, os de baixo sobem 12px por nível (até 3 níveis visíveis).
-// A subida é feita em degraus com transição no CSS, e não pixel a pixel junto com a rolagem, para ficar suave no iPhone.
+// Conforme um card novo cobre o anterior, os de baixo sobem aos poucos, até 12px por nível (no máximo 3 níveis visíveis).
+// O JS só calcula o destino; uma transição curta no CSS preenche o caminho entre um quadro e outro,
+// assim a subida fica contínua e sem "degraus" de pixel no iPhone.
 const stackCards = [...document.querySelectorAll('.ma article')];
 const implH = document.querySelector('.impl');
 const small = matchMedia('(max-width: 700px)');
-const PEEK = 12, LEVELS = 3, START = 0.06; // START: quanto o card novo precisa cobrir para a pilha subir um nível
-let stackTick = 0;
-const shiftOf = c => new DOMMatrix(getComputedStyle(c).transform).m42 || 0; // deslocamento atual (mesmo no meio da animação)
+const PEEK = 12, LEVELS = 3;
+let stackTick = 0, stickTop = 0;
+addEventListener('resize', () => { stickTop = 0; });
 const stackFx = () => {
   stackTick = 0;
-  if (!small.matches) { stackCards.forEach(c => { c.style.transform = ''; }); navEl.classList.remove('ctx-on'); return; }
-  const T = parseFloat(getComputedStyle(stackCards[0]).top) || 0;
-  // posição "natural" de cada card (sem o deslocamento que aplicamos)
-  const nat = stackCards.map(c => c.getBoundingClientRect().top - shiftOf(c));
-  // quais cards já começaram a cobrir o anterior
-  const covering = stackCards.map((c, j) => j > 0 && (T + stackCards[j - 1].offsetHeight - nat[j]) / stackCards[j - 1].offsetHeight > START);
+  if (!small.matches) { stackCards.forEach(c => { c.style.transform = ''; c.dataset.ty = 0; }); navEl.classList.remove('ctx-on'); return; }
+  const T = stickTop || (stickTop = parseFloat(getComputedStyle(stackCards[0]).top) || 0); // lido uma vez só
+  // posição "natural" de cada card: desconta o deslocamento que pedimos (sem ler o estilo calculado, que trava a rolagem)
+  const nat = stackCards.map(c => c.getBoundingClientRect().top - (+c.dataset.ty || 0));
+  // quanto cada card já cobriu o anterior (0 = ainda não chegou, 1 = cobriu inteiro)
+  const prog = stackCards.map((c, j) => {
+    if (!j) return 0;
+    const h = stackCards[j - 1].offsetHeight;
+    return Math.min(1, Math.max(0, (T + h - nat[j]) / h));
+  });
   stackCards.forEach((c, i) => {
     let depth = 0;
-    for (let j = i + 1; j < stackCards.length; j++) if (covering[j]) depth++;
-    const ty = -PEEK * Math.min(depth, LEVELS);
-    const v = ty ? `translateY(${ty}px)` : '';
-    if (c.style.transform !== v) c.style.transform = v;
+    for (let j = i + 1; j < stackCards.length; j++) depth += prog[j];
+    const ty = Math.round(-PEEK * Math.min(depth, LEVELS) * 4) / 4; // arredonda a 0,25px para não reescrever à toa
+    if ((+c.dataset.ty || 0) !== ty) { c.dataset.ty = ty; c.style.transform = ty ? `translateY(${ty}px)` : ''; }
   });
   // Título na barra: aparece quando o título da seção já saiu da tela e some quando os cards acabam
   const last = stackCards[stackCards.length - 1];
   navEl.classList.toggle('ctx-on', implH.getBoundingClientRect().bottom < 62 && last.getBoundingClientRect().bottom > 140);
 };
 addEventListener('scroll', () => { if (!stackTick) stackTick = requestAnimationFrame(stackFx); }, { passive: true });
-small.addEventListener('change', stackFx);
+small.addEventListener('change', () => { stickTop = 0; stackFx(); });
 stackFx();
