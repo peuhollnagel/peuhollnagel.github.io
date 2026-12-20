@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Pedro Hollnagel</title>
+<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor de software júnior, com experiência, projetos, stack, formação e contato. Visual em branco e preto com nome grande, cards de projeto coloridos e tipografia Geist e Geist Mono. Mostra skeletons enquanto as fontes carregam. Também chamado de site pessoal ou currículo online.">
+<script>document.documentElement.classList.add('js');setTimeout(()=>document.documentElement.classList.add('ready','loaded'),1500)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#0e0e0f,#f3f3f1);--mute:light-dark(#62646b,#9c9ea5);--line:light-dark(#e7e7e4,#262628);--soft:light-dark(#f3f3f0,#18181a);--sk:light-dark(#ececea,#1f1f22);--sk2:light-dark(#f7f7f5,#2a2a2e);--or:#ff6b2c;--vi:#9d7dff;--gr:#22b573;--ye:#ffd23f;--pk:#ff5fa8;--bl:#2b47ff;--max:1180px;--gut:max(4vw,16px);--bleed:max(var(--gut),(100vw - var(--max))/2);--thumb:light-dark(#c9c9c4,#3a3a3f);--thumbh:light-dark(#9d9d97,#5a5a61)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:var(--gut)}
+.wrap{max-width:var(--max);margin-inline:auto}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.045em;line-height:.95}
+h2{font-size:clamp(40px,7vw,88px);text-transform:uppercase}
+p{margin:0}a{color:inherit}
+.js:not(.loaded) .skel{color:transparent!important;background:linear-gradient(90deg,var(--sk) 0,var(--sk2) 50%,var(--sk) 100%) 0 0/200% 100%;animation:shim 1.1s linear infinite;border-radius:8px}
+.js:not(.loaded) .skel *{visibility:hidden}
+@keyframes shim{to{background-position:-200% 0}}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:99px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--thumbh)}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:var(--thumb) transparent}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-inline:var(--gut)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;font-size:14px}
+nav .me{display:flex;align-items:center;gap:12px;white-space:nowrap}
+nav .me b{font:900 17px "Geist",sans-serif;letter-spacing:-.04em}
+nav .me span{color:var(--mute)}
+nav .me i{width:8px;height:8px;border-radius:50%;background:var(--gr);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--gr) 25%,transparent)}}
+nav .links{display:flex;gap:2px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:10px 8px;border-radius:6px}
+nav .links a:hover,nav .links a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+@media(max-width:720px){nav .me span{display:none}}
+@media(max-width:520px){nav .links{scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{padding:10px 6px}}
+</style>
+<nav>
+  <div class="wrap mono">
+    <div class="me"><b>PH</b><i></i><span>disponível para vagas júnior</span></div>
+    <div class="links">
+      <a href="#experiencia">/experiência</a>
+      <a href="#projetos">/projetos</a>
+      <a href="#stack">/stack</a>
+      <a href="#formacao">/formação</a>
+      <a href="#contato">/contato</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(40px,6vw,80px)}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--mute)}
+.stage{margin-top:clamp(28px,4vw,56px)}
+.name{font-size:clamp(48px,8.2vw,120px);line-height:.9;letter-spacing:-.06em;font-weight:900;text-transform:uppercase}
+.name .ln{display:inline-block;overflow:hidden;padding-bottom:.04em;vertical-align:top}
+.name .ln span{display:block}
+.js .name .ln span{transform:translateY(105%)}
+.ready .name .ln span{transform:none;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.ready .name .ln:nth-of-type(2) span{transition-delay:.1s}
+.hero .bottom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:clamp(28px,4vw,48px)}
+.hero .bio{font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:30em;letter-spacing:-.01em}
+.hero .bio strong{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font:500 15px "Geist Mono",monospace;border:2px solid var(--ink);transition:background .2s,color .2s,transform .2s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);outline:none;transform:translateY(-2px)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover,.btn.pri:focus-visible{background:var(--or);border-color:var(--or);color:#0e0e0f}
+@media(max-width:860px){.hero .bottom{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}}
+@media(max-width:700px){.name{font-size:13vw}.name .ln{display:block}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top mono"><span>Desenvolvedor de software</span><span>Salvador, BA</span></div>
+    <div class="stage">
+      <h1 class="name"><span class="ln"><span>Pedro</span></span> <span class="ln"><span>Hollnagel</span></span></h1>
+    </div>
+    <div class="bottom">
+      <p class="bio">Atuo como estagiário no desenvolvimento do GFS, o sistema financeiro do <strong>SEBRAE Bahia</strong>, e curso Engenharia de Software na UCSal. Gosto de back-end com Laravel, e hoje estudo IA aplicada ao desenvolvimento e nuvem com AWS.</p>
+      <div class="cta">
+        <a class="btn pri" href="#contato">Falar comigo ↘</a>
+        <a class="btn" href="https://www.linkedin.com/in/pedrovboha" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/peuhollnagel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.exp{background:var(--ink);color:var(--bg)}
+.exp .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:clamp(28px,4vw,48px);border-bottom:2px solid currentColor}
+.exp .head p{font-size:clamp(17px,1.5vw,20px);line-height:1.5;opacity:.8;max-width:32em}
+.exp .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;opacity:.7}
+.impl{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;margin:clamp(36px,5vw,56px) 0 16px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);position:relative;z-index:0}
+.rows li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) 120px;gap:8px 32px;align-items:baseline;padding:22px 12px;border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,transparent);position:relative;transition:color .25s}
+.rows li::before{content:"";position:absolute;inset:0;background:var(--ye);transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.16,1,.3,1);z-index:-1}
+.rows li:hover{color:#0e0e0f}
+.rows li:hover::before{transform:scaleY(1)}
+.rows h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.03em;line-height:1.1}
+.rows p{opacity:.78;font-size:16px}
+.rows .tag{font-size:13px;opacity:.6;text-align:right}
+.js:not(.loaded) .exp .skel{background:linear-gradient(90deg,#222 0,#333 50%,#222 100%) 0 0/200% 100%}
+@media(max-width:860px){.exp .head{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr);padding-inline:0}.rows .tag{text-align:left;order:-1}}
+</style>
+<section class="band exp" id="experiencia">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>SEBRAE<br>Bahia</h2>
+        <div class="meta mono"><span>estagiário de engenharia de software</span><span>mai/2026 — atual</span></div>
+      </div>
+      <p>No time do GFS, o sistema financeiro do SEBRAE Bahia. Trabalho com Laravel, Vue.js e Docker sobre MySQL e SQL Server, em equipe Scrum, com Git/GitLab no fluxo develop → homologação → produção.</p>
+    </div>
+    <h3 class="impl">O que implementei no GFS</h3>
+    <ul class="rows" id="rows"></ul>
+  </div>
+</section>
+
+<style>
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(28px,4vw,48px)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font:500 18px "Geist Mono",monospace;cursor:pointer;transition:background .2s,color .2s}
+.arrows button:hover,.arrows button:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:6px 22px;margin-inline:calc(-1*var(--bleed));padding-inline:var(--bleed);scroll-padding-inline:var(--bleed)}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-track{background:var(--line);border-radius:99px;margin-inline:var(--bleed)}
+.rail::-webkit-scrollbar-thumb{background:var(--ink);border:0;border-radius:99px}
+.rail::-webkit-scrollbar-thumb:hover{background:var(--or)}
+@supports not selector(::-webkit-scrollbar){.rail{scrollbar-width:thin;scrollbar-color:var(--ink) var(--line)}}
+.card{flex:0 0 min(86%,420px);scroll-snap-align:start;min-height:440px;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;color:#fff;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card .m{font-size:13px;opacity:.85}
+.card h3{font-size:clamp(30px,3.8vw,50px);text-transform:uppercase;letter-spacing:-.05em;line-height:.88}
+.card p{font-size:16px;line-height:1.5;opacity:.92;max-width:24em}
+.card .badge{align-self:flex-start;margin-top:auto;font:500 13px "Geist Mono",monospace;padding:8px 12px;border-radius:999px;background:#fff;color:#0e0e0f}
+.card svg{position:absolute;right:20px;bottom:20px;width:96px;opacity:.95}
+.c1{background:var(--bl)}
+.c2{background:#c4125f}
+.c3{background:light-dark(#111,#232327);color:var(--ye);box-shadow:inset 0 0 0 1px light-dark(transparent,#34343a)}
+.c3 .badge{background:var(--ye)}
+.c5{background:#0f7a4f}
+.c4{background:var(--soft);color:var(--ink);border:2px dashed var(--line);justify-content:center;align-items:flex-start}
+.c4 h3{font-size:clamp(32px,3.4vw,44px)}
+.js:not(.loaded) .card{background:var(--sk)!important;border-color:transparent}
+@media(max-width:600px){.card{min-height:360px;padding:22px}.card svg{width:76px}.arrows{display:none}}
+.js:not(.loaded) .card svg{opacity:0}
+</style>
+<section class="band" id="projetos">
+  <div class="wrap">
+    <div class="phead">
+      <h2>Projetos pessoais</h2>
+      <div class="arrows"><button type="button" id="prev" aria-label="Projeto anterior">←</button><button type="button" id="next" aria-label="Próximo projeto">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Projetos"></div>
+  </div>
+</section>
+
+<style>
+.stackband{padding-block:clamp(40px,6vw,80px);padding-inline:var(--gut);border-block:2px solid var(--ink);overflow:hidden}
+.marquee{display:flex;width:max-content;margin-inline:calc(-1*var(--gut));animation:mq 38s linear infinite}
+.marquee span{font:800 clamp(40px,6vw,80px)/1 "Geist",sans-serif;letter-spacing:-.05em;text-transform:uppercase;padding-inline:.35em;white-space:nowrap;display:flex;align-items:center;gap:.7em}
+.marquee span::after{content:"";width:.32em;height:.32em;border-radius:50%;background:var(--or);margin-left:.35em}
+.marquee span:nth-child(3n+2)::after{background:var(--vi)}
+.marquee span:nth-child(3n)::after{background:var(--gr)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 40px;margin-top:clamp(36px,5vw,56px)}
+.groups h3{font:500 13px "Geist Mono",monospace;letter-spacing:0;color:var(--mute);margin-bottom:12px}
+.groups p{font-size:18px;line-height:1.5;font-weight:500;letter-spacing:-.01em}
+</style>
+<section class="stackband" id="stack">
+  <div class="marquee" aria-hidden="true" id="mq"></div>
+  <div class="wrap"><div class="groups" id="groups"></div></div>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);margin-top:clamp(28px,4vw,48px)}
+.school{border-radius:20px;padding:28px;background:var(--vi);color:#0e0e0f;display:flex;flex-direction:column;gap:10px;min-height:280px}
+.school h3{font-size:clamp(30px,3.2vw,42px);text-transform:uppercase}
+.school .big{margin-top:auto;font:900 clamp(64px,8vw,104px)/.85 "Geist",sans-serif;letter-spacing:-.06em}
+.school .tr{height:10px;border-radius:10px;background:rgba(0,0,0,.15);overflow:hidden}
+.school .tr i{display:block;height:100%;width:0;background:#0e0e0f;border-radius:10px;transition:width 1.4s cubic-bezier(.16,1,.3,1) .3s}
+.school .ends{display:flex;justify-content:space-between;font-size:13px}
+.courses{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.courses li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.courses b{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.courses span{font-size:13px;color:var(--mute);text-align:right;flex:none;max-width:45%}
+.courses .on{background:var(--ye);padding:2px 8px;border-radius:6px;color:#0e0e0f}
+@media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.school .ends span:nth-child(2){display:none}}
+</style>
+<section class="band" id="formacao">
+  <div class="wrap">
+    <h2>Formação</h2>
+    <div class="edu">
+      <div class="school">
+        <span class="mono" style="font-size:13px">Bacharelado · UCSal</span>
+        <h3>Engenharia de Software</h3>
+        <div class="big" id="pctEdu">—</div>
+        <div class="tr"><i id="barEdu"></i></div>
+        <div class="ends mono"><span>fev/2023</span><span>concluído do curso</span><span>nov/2027</span></div>
+      </div>
+      <ul class="courses" id="cursos"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--or);color:#0e0e0f}
+.contact h2{font-size:clamp(40px,11vw,160px);line-height:.85}
+.contact .lead{margin-top:24px;font-size:clamp(18px,1.7vw,22px);max-width:28em}
+.mail{display:block;width:100%;margin-top:clamp(32px,5vw,56px);padding:clamp(18px,2.4vw,28px) 0;border:0;border-block:2px solid #0e0e0f;background:none;color:#0e0e0f;text-align:left;cursor:pointer;font:800 clamp(26px,5vw,68px)/1 "Geist",sans-serif;letter-spacing:-.05em;overflow-wrap:anywhere;transition:padding .3s}
+.mail:hover,.mail:focus-visible{padding-left:20px;outline:none}
+.mail small{display:block;font:500 13px "Geist Mono",monospace;letter-spacing:0;margin-bottom:10px}
+.clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.clinks a{border-color:#0e0e0f;color:#0e0e0f}
+.clinks a:hover,.clinks a:focus-visible{background:#0e0e0f;color:var(--or)}
+footer{background:#0e0e0f;color:#a9a9a9;padding:22px var(--gut);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+</style>
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <h2>Bora<br>conversar?</h2>
+    <p class="lead">Estou procurando vaga de desenvolvedor júnior PHP/Laravel. Me chama por e-mail ou no LinkedIn.</p>
+    <button type="button" class="mail" id="mail"><small id="mailHint">clique para copiar o e-mail</small>peuvilas@gmail.com</button>
+    <div class="clinks">
+      <a class="btn" href="https://www.linkedin.com/in/pedrovboha" target="_blank" rel="noopener">linkedin.com/in/pedrovboha ↗</a>
+      <a class="btn" href="https://github.com/peuhollnagel" target="_blank" rel="noopener">github.com/peuhollnagel ↗</a>
+    </div>
+  </div>
+</section>
+<footer class="mono"><div class="wrap"><span>© 2026 Pedro Hollnagel</span><a href="#">voltar ao topo ↑</a></div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+
+  const feitos = [
+    ['Controle de acesso', 'Middlewares no back-end e regras no front-end para cada usuário ver só os próprios registros.', 'segurança'],
+    ['Registro de acessos', 'Log de cada acesso com IP e sistema operacional, exibido na área do usuário.', 'segurança'],
+    ['Alerta de login', 'E-mail para o usuário quando há 3 tentativas de senha errada na conta dele.', 'segurança'],
+    ['Minha Conta', 'Processos do usuário, histórico de ações e notificações que ele liga ou desliga por tipo.', 'full-stack'],
+    ['Performance', 'Uma tela carregava dados que não usava. Enxuguei a consulta e o carregamento ficou mais rápido.', 'back-end'],
+    ['Planilhas Excel', 'Todas as exportações do sistema saíram das views Blade para Laravel Excel e PhpSpreadsheet, com estilo padronizado.', 'back-end'],
+    ['Controle de versões', 'Modal em Vue.js para acompanhar as versões do sistema.', 'front-end'],
+    ['Vídeos', 'Treinamentos para funcionários novos e apresentações de entregas às gerências, feitos com Claude e HyperFrames.', 'conteúdo']
+  ];
+
+  const projetos = [
+    { c:'c3', t:'RAG + agente', m:'Python · OpenAI API · Ollama', d:'RAG feito do zero com a API da OpenAI e um agente com modelo local que lê um cofre do Obsidian e gera quizzes com as notas.', b:'IA aplicada',
+      svg:'<svg viewBox="0 0 80 80" fill="none" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h30l12 12v36H14z"/><path d="M44 8v12h12M22 30h22M22 38h16M22 46h12"/><circle cx="54" cy="56" r="10"/><path d="M61 63l9 9"/></svg>' },
+    { c:'c5', t:'ISS por e-mail', m:'Python · APIs REST · SMTP', d:'Script que consulta a posição da Estação Espacial Internacional e me manda um e-mail quando ela está passando sobre a minha cidade à noite.', b:'100 Days of Code · Angela Yu',
+      svg:'<svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="30" width="16" height="12" rx="2"/><path d="M8 24h18v24H8zM54 24h18v24H54zM26 36h6M48 36h6M17 24v24M63 24v24M40 30v-8M36 22h8"/><path d="M22 58h36v16H22z"/><path d="M22 58l18 10 18-10"/></svg>' },
+    { c:'c1', t:'Odontologia', m:'Laravel · Vue.js', d:'Sistema de gestão de pacientes, com página própria para cada paciente e odontograma.', b:'feito com Claude Code',
+      svg:'<svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 10c-9 0-15 7-15 16 0 7 3 11 5 18 2 8 3 26 10 26 5 0 5-15 12-15s7 15 12 15c7 0 8-18 10-26 2-7 5-11 5-18 0-9-6-16-15-16-5 0-8 3-12 3s-7-3-12-3z"/><path d="M30 22c-4 0-7 3-7 7"/></svg>' },
+    { c:'c2', t:'Brain', m:'Laravel · Vue.js · agentes de IA', d:'Desenvolvido num fluxo com agentes de IA que abrem pull requests que eu reviso. Próximo passo: um agente com RAG que responde sobre os dados do usuário.', b:'feito com Claude Code',
+      svg:'<svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="40" cy="14" r="6"/><circle cx="14" cy="40" r="6"/><circle cx="66" cy="40" r="6"/><circle cx="26" cy="66" r="6"/><circle cx="56" cy="66" r="6"/><circle cx="40" cy="40" r="8"/><path d="M40 20v12M20 40h12M48 40h12M32 46l-4 14M48 46l4 14"/></svg>' },
+    { c:'c4', t:'Mais no GitHub →', m:'github.com/peuhollnagel', d:'Projetos da faculdade e estudos com PHP, Java e Python.', href:'https://github.com/peuhollnagel' }
+  ];
+
+  const tech = ['PHP','Laravel','Vue.js','Docker','MySQL','SQL Server','Git','Python','Java','RAG','MCP','AWS'];
+  const groups = [
+    ['back-end','PHP, Laravel, Java, Python, SQL (MySQL e SQL Server)'],
+    ['front-end','Vue.js, JavaScript, HTML e CSS'],
+    ['infra e ferramentas','Docker, Git, GitLab, Linux e AWS (estudando)'],
+    ['IA aplicada','APIs de LLMs, RAG, agentes, MCP e Claude Code']
+  ];
+
+  const cursos = [
+    ['AWS Cloud Practitioner (CLF-C02)','em preparação',1],
+    ['Web Security Academy · PortSwigger','em andamento',1],
+    ['Java: orientação a objetos','Alura'],
+    ['Python','Alura'],
+    ['Linux LPI Essentials, partes 1 e 2','Alura'],
+    ['Modelagem de banco de dados relacional','Alura'],
+    ['Python, 100 Days of Code','Angela Yu · Udemy']
+  ];
+
+  $('rows').innerHTML = feitos.map(([t,d,g]) =>
+    `<li><h3 class="skel">${t}</h3><p class="skel">${d}</p><span class="tag mono">${g}</span></li>`).join('');
+
+  $('rail').innerHTML = projetos.map(p => {
+    const tag = p.href ? 'a' : 'article';
+    const attr = p.href ? ` href="${p.href}" target="_blank" rel="noopener"` : '';
+    return `<${tag} class="card ${p.c}"${attr}>
+      <span class="m mono skel">${p.m}</span>
+      <h3 class="skel">${p.t}</h3>
+      <p class="skel">${p.d}</p>
+      ${p.b ? `<span class="badge skel">${p.b}</span>` : ''}
+      ${p.svg || ''}
+    </${tag}>`;
+  }).join('');
+
+  const one = tech.map(t => `<span>${t}</span>`).join('');
+  $('mq').innerHTML = one + one;
+  $('groups').innerHTML = groups.map(([h,p]) => `<div><h3>${h}</h3><p class="skel">${p}</p></div>`).join('');
+
+  $('cursos').innerHTML = cursos.map(([n,o,on]) =>
+    `<li><b class="skel">${n}</b><span class="mono ${on?'on':''}">${o}</span></li>`).join('');
+
+  const rail = $('rail');
+  const step = dir => {
+    const card = rail.querySelector('.card');
+    rail.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: 'smooth' });
+  };
+  $('prev').addEventListener('click', () => step(-1));
+  $('next').addEventListener('click', () => step(1));
+  rail.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+
+  const ini = new Date(2023,1,1), fim = new Date(2027,10,30), hoje = new Date();
+  const pctEdu = Math.round(Math.max(0, Math.min(100, (hoje - ini) / (fim - ini) * 100)));
+
+  // Espera só o que é real: as fontes web carregarem (no máximo 1,2 s).
+  let done = false;
+  const go = () => {
+    if (done) return; done = true;
+    root.classList.add('ready', 'loaded');
+    $('pctEdu').textContent = pctEdu + '%';
+    $('barEdu').style.width = pctEdu + '%';
+  };
+  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  Promise.race([fonts, new Promise(r => setTimeout(r, 1200))]).then(go);
+
+  const mail = $('mail'), hint = $('mailHint');
+  mail.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('peuvilas@gmail.com'); hint.textContent = 'copiado ✓'; }
+    catch { hint.textContent = 'selecione o e-mail para copiar'; }
+    setTimeout(() => { hint.textContent = 'clique para copiar o e-mail'; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
