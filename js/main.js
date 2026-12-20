@@ -16,8 +16,33 @@ mq.addEventListener('change', syncIcon);
 syncIcon();
 
 // Menu mobile: o popover abre/fecha sozinho; aqui só fecha ao escolher uma seção
-const mnav = $('mnav');
-mnav.addEventListener('click', e => { if (e.target.closest('a')) mnav.hidePopover(); });
+const mnav = $('mnav'), menuBtn = document.querySelector('.menu-btn');
+const isOpen = () => mnav.matches(':popover-open');
+let closing = false, wasCompact = false;
+const openMenu = () => {
+  wasCompact = navEl.classList.contains('compact'); // estava só o botão quando abriu?
+  mnav.classList.remove('closing'); closing = false;
+  mnav.showPopover();
+  menuBtn.setAttribute('aria-expanded', 'true');
+};
+const closeMenu = () => {
+  if (!isOpen() || closing) return;
+  closing = true;
+  menuBtn.setAttribute('aria-expanded', 'false');
+  const done = () => {
+    mnav.hidePopover(); mnav.classList.remove('closing'); closing = false;
+    navEl.classList.toggle('compact', wasCompact); // volta ao estado de antes (pequena ou inteira)
+    holdUntil = performance.now() + 900;           // a rolagem até a seção tocada não muda a barra
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+  mnav.classList.add('closing');
+  setTimeout(done, 240);
+};
+menuBtn.addEventListener('click', () => isOpen() ? closeMenu() : openMenu());
+mnav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+// Esc ou toque fora do painel também fecham
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+addEventListener('pointerdown', e => { if (isOpen() && !mnav.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(); }, true);
 
 // Copiar e-mail (o link principal já abre o app de e-mail)
 const copy = $('copy');
@@ -52,8 +77,8 @@ let lastY = scrollY, navTick = 0, holdUntil = 0;
 const onNavScroll = () => {
   navTick = 0;
   const y = scrollY, d = y - lastY;
-  if (performance.now() < holdUntil) { lastY = y; return; } // logo depois de fechar o menu, não encolhe
   if (y < 140) { navEl.classList.remove('compact'); lastY = y; return; }
+  if (performance.now() < holdUntil) { lastY = y; return; } // logo depois de fechar o menu, não muda a barra
   if (Math.abs(d) < 8) return; // ignora tremidas pequenas do dedo
   navEl.classList.toggle('compact', d > 0);
   lastY = y;
@@ -67,10 +92,6 @@ document.querySelectorAll('.totop').forEach(a => a.addEventListener('click', e =
   try { history.replaceState(null, '', location.pathname + location.search); } catch {}
 }));
 
-// Fechou o menu: mantém a barra inteira e só deixa encolher de novo depois da rolagem até a seção
-mnav.addEventListener('toggle', e => {
-  if (e.newState === 'closed') { navEl.classList.remove('compact'); holdUntil = performance.now() + 900; }
-});
 
 // Celular: os cards empilham como uma pilha, mas o card que está sendo lido fica sempre no mesmo lugar.
 // Em vez de cada card novo parar mais baixo, os de baixo sobem 12px por nível (até 3 níveis visíveis).

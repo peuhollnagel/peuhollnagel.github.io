@@ -77,16 +77,25 @@ nav a:focus-visible,nav button:focus-visible{outline:2px solid var(--or);outline
 .menu-btn .bars i:first-child{top:0}
 .menu-btn .bars i:last-child{bottom:0}
 .menu-btn .c{display:none}
-nav:has(.mnav:popover-open) .menu-btn{background:var(--ink);color:var(--bg)}
-nav:has(.mnav:popover-open) .menu-btn .o{display:none}
-nav:has(.mnav:popover-open) .menu-btn .c{display:inline}
-nav:has(.mnav:popover-open) .menu-btn .bars i:first-child{translate:0 3.6px;rotate:45deg}
-nav:has(.mnav:popover-open) .menu-btn .bars i:last-child{translate:0 -3.6px;rotate:-45deg}
+nav:has(.mnav:popover-open:not(.closing)) .menu-btn{background:var(--ink);color:var(--bg)}
+nav:has(.mnav:popover-open:not(.closing)) .menu-btn .o{display:none}
+nav:has(.mnav:popover-open:not(.closing)) .menu-btn .c{display:inline}
+nav:has(.mnav:popover-open:not(.closing)) .menu-btn .bars i:first-child{translate:0 3.6px;rotate:45deg}
+nav:has(.mnav:popover-open:not(.closing)) .menu-btn .bars i:last-child{translate:0 -3.6px;rotate:-45deg}
 
 /* Painel do menu: desce de baixo da barra (Popover API) */
-.mnav{pointer-events:auto;position:fixed;inset:61px 0 auto;width:auto;height:auto;max-height:calc(100dvh - 61px);margin:0;padding:6px var(--gut) 20px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);overflow-y:auto;box-shadow:0 30px 40px -30px rgb(0 0 0/.35);display:none;clip-path:inset(0 0 100% 0);transition:clip-path .35s cubic-bezier(.16,1,.3,1),overlay .35s allow-discrete,display .35s allow-discrete}
-.mnav:popover-open{display:block;clip-path:inset(0 0 -60px 0)}
-@starting-style{.mnav:popover-open{clip-path:inset(0 0 100% 0)}}
+.mnav{pointer-events:auto;position:fixed;inset:61px 0 auto;width:auto;height:auto;max-height:calc(100dvh - 61px);margin:0;padding:6px var(--gut) 20px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);overflow-y:auto;box-shadow:0 30px 40px -30px rgb(0 0 0/.35);display:none}
+/* Abrir: o painel desce e aparece; os itens entram um depois do outro */
+.mnav:popover-open{display:block;animation:mnavIn .32s cubic-bezier(.16,1,.3,1) backwards}
+.mnav:popover-open :is(.in a,.mfoot){animation:mnavItem .36s cubic-bezier(.16,1,.3,1) backwards}
+.mnav .in a:nth-child(2){animation-delay:.03s}.mnav .in a:nth-child(3){animation-delay:.06s}.mnav .in a:nth-child(4){animation-delay:.09s}.mnav .in a:nth-child(5){animation-delay:.12s}.mnav .mfoot{animation-delay:.15s}
+/* Fechar: o JS adiciona .closing, espera a animação terminar e só então esconde o painel */
+.mnav.closing{animation:mnavOut .24s cubic-bezier(.4,0,1,1) forwards}
+.mnav.closing :is(.in a,.mfoot){animation:mnavItemOut .2s ease-in forwards}
+@keyframes mnavIn{from{opacity:0;translate:0 -10px}}
+@keyframes mnavItem{from{opacity:0;translate:0 -6px}}
+@keyframes mnavOut{to{opacity:0;translate:0 -10px}}
+@keyframes mnavItemOut{to{opacity:0;translate:0 -4px}}
 .mnav::backdrop{background:transparent}
 .mnav .in{display:grid}
 .mnav .in a{display:flex;align-items:baseline;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line);font:700 26px/1 "Geist",sans-serif;letter-spacing:-.035em;text-decoration:none;transition:padding .25s,color .2s}
