@@ -1,5 +1,10 @@
 const root = document.documentElement;
 const $ = id => document.getElementById(id);
+// Textos que o JS escreve na tela, no idioma da página
+const EN = root.lang.startsWith('en');
+const TXT = EN
+  ? { copied: 'Copied ✓', copyFail: "Couldn't copy, please copy it manually", copy: 'Copy email' }
+  : { copied: 'Copiado ✓', copyFail: 'Não deu, copie manualmente', copy: 'Copiar e-mail' };
 
 // Tema: segue o sistema até a pessoa escolher; a escolha fica salva
 const themeBtn = $('themeBtn');
@@ -47,9 +52,9 @@ addEventListener('pointerdown', e => { if (isOpen() && !mnav.contains(e.target) 
 // Copiar e-mail (o link principal já abre o app de e-mail)
 const copy = $('copy');
 copy.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('peuvilas@gmail.com'); copy.textContent = 'Copiado ✓'; }
-  catch { copy.textContent = 'Não deu, copie manualmente'; }
-  setTimeout(() => { copy.textContent = 'Copiar e-mail'; }, 2200);
+  try { await navigator.clipboard.writeText('peuvilas@gmail.com'); copy.textContent = TXT.copied; }
+  catch { copy.textContent = TXT.copyFail; }
+  setTimeout(() => { copy.textContent = TXT.copy; }, 2200);
 });
 
 
@@ -73,7 +78,7 @@ spy();
 // Celular: a partir dos projetos pessoais, rolando para baixo a barra vira só o botão do menu; rolando para cima ela volta
 // (o CSS só aplica isso em telas de até 860px)
 const navEl = document.querySelector('nav');
-const projetos = document.getElementById('projetos');
+const projetos = document.querySelector('#projetos, #projects');
 let lastY = scrollY, navTick = 0, holdUntil = 0;
 const onNavScroll = () => {
   navTick = 0;
