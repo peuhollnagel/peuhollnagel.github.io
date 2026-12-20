@@ -196,7 +196,7 @@ nav:has(.mnav:popover-open:not(.closing)) .menu-btn .bars i:last-child{translate
   nav.ctx-on .me i{display:none}
   .ma{grid-template-columns:minmax(0,1fr);padding-bottom:8px}
   /* Todos param no mesmo ponto (o texto não desce); os de baixo sobem 12px por nível e aparecem como pilha acima */
-  .ma article,.ma article.w2{grid-column:auto;position:sticky;top:100px;min-height:0;padding:24px;transition:none}
+  .ma article,.ma article.w2{grid-column:auto;position:sticky;top:112px;min-height:0;padding:24px;transition:none}
   }
 
 /* ---------- projetos ---------- */
