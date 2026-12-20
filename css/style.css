@@ -2,7 +2,7 @@
 @font-face{font-family:"Geist Mono";src:url(../fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
 /* ---------- base ---------- */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#0e0e0f,#f3f3f1);--mute:light-dark(#62646b,#9c9ea5);--line:light-dark(#e7e7e4,#262628);--soft:light-dark(#f3f3f0,#18181a);--or:#ff6b2c;--vi:#9d7dff;--gr:#22b573;--ye:#ffd23f;--bl:#2b47ff;--max:1180px;--gut:max(4vw,16px);--thumb:light-dark(#c9c9c4,#3a3a3f);--thumbh:light-dark(#9d9d97,#5a5a61)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#0e0e0f,#f3f3f1);--mute:light-dark(#62646b,#9c9ea5);--line:light-dark(#e7e7e4,#262628);--soft:light-dark(#f3f3f0,#18181a);--or:#ff6b2c;--vi:#9d7dff;--gr:#22b573;--ye:#ffd23f;--bl:#2b47ff;--max:1280px;--gut:max(4vw,16px);--thumb:light-dark(#c9c9c4,#3a3a3f);--thumbh:light-dark(#9d9d97,#5a5a61)}
 :root[data-tema=light]{color-scheme:light}
 :root[data-tema=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
