@@ -102,30 +102,28 @@ document.querySelectorAll('.totop').forEach(a => a.addEventListener('click', e =
 
 
 // Celular: os cards empilham como uma pilha, mas o card que está sendo lido fica sempre no mesmo lugar.
-// Em vez de cada card novo parar mais baixo, os de baixo sobem 12px por nível (até 3 níveis visíveis).
+// Quando um card novo começa a cobrir o anterior, os de baixo sobem 12px por nível (até 3 níveis visíveis).
+// A subida é feita em degraus com transição no CSS, e não pixel a pixel junto com a rolagem, para ficar suave no iPhone.
 const stackCards = [...document.querySelectorAll('.ma article')];
 const implH = document.querySelector('.impl');
 const small = matchMedia('(max-width: 700px)');
-const PEEK = 12, LEVELS = 3;
+const PEEK = 12, LEVELS = 3, START = 0.06; // START: quanto o card novo precisa cobrir para a pilha subir um nível
 let stackTick = 0;
+const shiftOf = c => new DOMMatrix(getComputedStyle(c).transform).m42 || 0; // deslocamento atual (mesmo no meio da animação)
 const stackFx = () => {
   stackTick = 0;
-  if (!small.matches) { stackCards.forEach(c => { c.style.transform = ''; c.dataset.ty = 0; }); navEl.classList.remove('ctx-on'); return; }
+  if (!small.matches) { stackCards.forEach(c => { c.style.transform = ''; }); navEl.classList.remove('ctx-on'); return; }
   const T = parseFloat(getComputedStyle(stackCards[0]).top) || 0;
-  // posição "natural" de cada card (sem o deslocamento que já aplicamos)
-  const nat = stackCards.map(c => c.getBoundingClientRect().top - (parseFloat(c.dataset.ty) || 0));
-  // quanto cada card já cobriu o anterior (0 = ainda não chegou, 1 = cobriu inteiro)
-  const prog = stackCards.map((c, j) => {
-    if (!j) return 0;
-    const h = stackCards[j - 1].offsetHeight;
-    return Math.min(1, Math.max(0, (T + h - nat[j]) / h));
-  });
+  // posição "natural" de cada card (sem o deslocamento que aplicamos)
+  const nat = stackCards.map(c => c.getBoundingClientRect().top - shiftOf(c));
+  // quais cards já começaram a cobrir o anterior
+  const covering = stackCards.map((c, j) => j > 0 && (T + stackCards[j - 1].offsetHeight - nat[j]) / stackCards[j - 1].offsetHeight > START);
   stackCards.forEach((c, i) => {
     let depth = 0;
-    for (let j = i + 1; j < stackCards.length; j++) depth += prog[j];
+    for (let j = i + 1; j < stackCards.length; j++) if (covering[j]) depth++;
     const ty = -PEEK * Math.min(depth, LEVELS);
-    c.dataset.ty = ty;
-    c.style.transform = ty ? `translateY(${ty}px)` : '';
+    const v = ty ? `translateY(${ty}px)` : '';
+    if (c.style.transform !== v) c.style.transform = v;
   });
   // Título na barra: aparece quando o título da seção já saiu da tela e some quando os cards acabam
   const last = stackCards[stackCards.length - 1];
