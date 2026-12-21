@@ -155,8 +155,12 @@ nav .lang{display:none}
 .hero .bio strong{font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 .social{display:flex;gap:20px;justify-content:flex-end;width:100%;margin-top:6px;font-size:14px}
-.social a{color:var(--mute);text-underline-offset:4px}
+.social{flex-wrap:wrap;row-gap:8px}
+.social a{color:var(--mute);text-underline-offset:4px;white-space:nowrap}
+.social .alt{padding:0;align-self:auto;font:inherit}
 .social a:hover,.social a:focus-visible{color:var(--ink)}
+.alt{align-self:center;padding:6px 0;font:500 14px "Geist Mono",monospace;color:var(--mute);text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+.alt:hover,.alt:focus-visible{color:var(--ink)}
 @media(max-width:860px){.hero .bottom{grid-template-columns:minmax(0,1fr)}.cta,.social{justify-content:flex-start}}
 @media(max-width:700px){.name{font-size:13vw}.name .ln{display:block}}
 
@@ -290,6 +294,8 @@ nav .lang{display:none}
 .clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .contact .btn{border-color:rgb(14 14 15/.35);color:#0e0e0f}
 .contact .btn:hover,.contact .btn:focus-visible{background:#0e0e0f;color:var(--or)}
+.contact .alt{color:rgb(14 14 15/.7)}
+.contact .alt:hover,.contact .alt:focus-visible{color:#0e0e0f}
 footer{background:#0e0e0f;color:#a9a9a9;padding:22px var(--gut);font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 footer a{text-decoration:none}
