@@ -23,8 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)">
 
 <!-- Self-hosted fonts (no Google Fonts dependency) -->
 <link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,8 +33,8 @@
 <!-- Applies the saved theme before the first paint to avoid a flash -->
 <script>try{const t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.tema=t}catch(e){}</script>
 
-<link rel="stylesheet" href="../css/style.css?v=20261220p">
-<script src="../js/main.js?v=20261220p" defer></script>
+<link rel="stylesheet" href="../css/style.css?v=20261221w">
+<script src="../js/main.js?v=20261221w" defer></script>
 </head>
 <body>
 
@@ -258,10 +258,14 @@
 <section class="band contact" id="contact">
   <div class="wrap">
     <h2 class="rv">Let's<br>talk</h2>
-    <p class="lead rv">I'm looking for a junior developer role. Reach out by email or on LinkedIn.</p>
+    <p class="lead rv">I'm looking for a junior developer role. Reach out on WhatsApp, by email or on LinkedIn.</p>
     <div class="mailrow rv">
       <a class="mail" href="mailto:peuvilas@gmail.com"><small>Send an email</small>peuvilas@gmail.com</a>
       <button type="button" class="btn mono" id="copy">Copy email</button>
+    </div>
+    <div class="mailrow warow rv">
+      <a class="mail" href="https://wa.me/5571981554729?text=Hi%20Pedro%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><small>WhatsApp</small>+55 71 98155-4729</a>
+      <a class="btn mono" href="https://wa.me/5571981554729?text=Hi%20Pedro%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Open chat ↗</a>
     </div>
     <div class="clinks rv">
       <a class="btn" href="https://www.linkedin.com/in/pedrovboha" target="_blank" rel="noopener">linkedin.com/in/pedrovboha ↗</a>
@@ -274,5 +278,13 @@
 
 <footer class="mono"><div class="wrap"><span>© 2026 Pedro Hollnagel</span><a href="#" class="totop">Back to top ↑</a></div></footer>
 
+<a class="wa-fab" href="https://wa.me/5571981554729?text=Hi%20Pedro%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.45 6.6 2.02 12.05 2.02c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.42"/></svg><span>Chat with me</span></a>
+
+
+<script>
+/* O botão flutuante do WhatsApp some quando a linha do WhatsApp no contato está na tela */
+{const fab=document.querySelector('.wa-fab'),row=document.querySelector('.warow');
+if(fab&&row&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle('away',e.isIntersecting)),{rootMargin:'0px 0px -10% 0px'}).observe(row)}}
+</script>
 </body>
 </html>

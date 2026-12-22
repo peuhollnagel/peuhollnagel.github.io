@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Monograma "PH" em preto sobre o roxo dos cards -->
-  <rect width="64" height="64" rx="16" fill="#9d7dff"/>
-  <g fill="#0e0e0f">
+  <!-- Monograma "PH" em preto sobre o verde-musgo dos cards -->
+  <rect width="64" height="64" rx="16" fill="#3e6b4f"/>
+  <g fill="#f6f5f1">
     <path fill-rule="evenodd" d="M10 18h11a9.5 9.5 0 0 1 0 19h-4v9h-7zM17 24.5v6h3.5a3 3 0 0 0 0-6z"/>
     <path d="M33 18h7v10.5h7V18h7v28h-7V35h-7v11h-7z"/>
   </g>

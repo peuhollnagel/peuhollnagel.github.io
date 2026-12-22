@@ -2,7 +2,7 @@
 @font-face{font-family:"Geist Mono";src:url(../fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
 /* ---------- base ---------- */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#0e0e0f,#f3f3f1);--mute:light-dark(#62646b,#9c9ea5);--line:light-dark(#e7e7e4,#262628);--soft:light-dark(#f3f3f0,#18181a);--or:#ff6b2c;--vi:#9d7dff;--gr:#22b573;--ye:#ffd23f;--bl:#2b47ff;--max:1280px;--gut:max(4vw,16px);--thumb:light-dark(#c9c9c4,#3a3a3f);--thumbh:light-dark(#9d9d97,#5a5a61)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#141513);--ink:light-dark(#1a1a1a,#ebeae5);--mute:light-dark(#66675f,#9b9c94);--line:light-dark(#dedcd4,#2a2b27);--soft:light-dark(#ecebe5,#1d1e1b);--acc:light-dark(#3e6b4f,#86b394);--on:light-dark(#f6f5f1,#141513);--or:var(--acc);--vi:var(--acc);--gr:var(--acc);--ye:var(--acc);--bl:var(--acc);--max:1280px;--gut:max(4vw,16px);--thumb:light-dark(#c9c9c4,#3a3a3f);--thumbh:light-dark(#9d9d97,#5a5a61)}
 :root[data-tema=light]{color-scheme:light}
 :root[data-tema=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -43,7 +43,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font:500 15px "Geist Mono",monospace;border:1.5px solid var(--ink);background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);outline:none;transform:translateY(-2px)}
 .btn.pri{background:var(--ink);color:var(--bg)}
-.btn.pri:hover,.btn.pri:focus-visible{background:var(--or);border-color:var(--or);color:#0e0e0f}
+.btn.pri:hover,.btn.pri:focus-visible{background:var(--or);border-color:var(--or);color:var(--on)}
 
 /* ---------- nav (protótipo 2: barra sólida, linha fina, botões quadrados) ---------- */
 nav{position:sticky;top:0;z-index:20;pointer-events:none}
@@ -183,8 +183,8 @@ nav .lang{display:none}
 .ma .ico{width:30px;flex:none}
 
 /* Cards do GFS: roxo do card de formação, borda preta e sombra dura clara deslocada; ícone e etiquetas */
-.ma{--card:#9d7dff;--fg:#0e0e0f;--shd:var(--bg);--lab:rgb(14 14 15/.7);--txt:rgb(14 14 15/.8);--chip:rgb(14 14 15/.07);--chipt:#0e0e0f}
-.ma article{border-radius:20px;border:2px solid #0e0e0f;background:var(--card);color:#0e0e0f;box-shadow:6px 6px 0 var(--shd)}
+.ma{--card:var(--acc);--fg:var(--on);--shd:var(--bg);--lab:color-mix(in srgb,var(--on) 72%,transparent);--txt:color-mix(in srgb,var(--on) 85%,transparent);--chip:color-mix(in srgb,var(--on) 14%,transparent);--chipt:var(--on)}
+.ma article{border-radius:20px;border:2px solid #1a1a1a;background:var(--card);color:var(--on);box-shadow:6px 6px 0 var(--shd)}
 .ma article:hover{translate:-3px -3px;box-shadow:9px 9px 0 var(--shd)}
 .ma{padding:0 8px 8px 0}
 .ma .k{color:var(--lab)}
@@ -224,7 +224,7 @@ nav .lang{display:none}
 .card .m{font-size:13px;opacity:.85}
 .card h3{font-size:clamp(28px,3vw,42px);text-transform:uppercase;letter-spacing:-.05em;line-height:.88}
 .card p{font-size:16px;line-height:1.5;opacity:.92;max-width:26em}
-.card .badge{align-self:flex-start;margin-top:auto;font:500 13px "Geist Mono",monospace;padding:8px 12px;border-radius:999px;background:#fff;color:#0e0e0f}
+.card .badge{align-self:flex-start;margin-top:auto;font:500 13px "Geist Mono",monospace;padding:8px 12px;border-radius:999px}
 /* No PC o texto dentro dos cards fica um pouco maior */
 @media(min-width:861px){
   .card p{font-size:18px;max-width:28em}
@@ -236,13 +236,18 @@ nav .lang{display:none}
   .ma .chips span{padding:5px 11px}
 }
 .card svg{position:absolute;right:24px;bottom:24px;width:96px;opacity:.95}
-.c1{background:var(--bl)}
-.c2{background:#c4125f}
-.c3{background:light-dark(#111,#232327);color:var(--ye);box-shadow:inset 0 0 0 1px light-dark(transparent,#34343a)}
-.c3 .badge{background:var(--ye)}
-.c5{background:#0f7a4f}
-.c6{background:var(--or);color:#0e0e0f}
-.c6 .badge{background:#0e0e0f;color:#fff}
+/* Todos os projetos em grafite; ficam verdes ao passar o mouse ou quando selecionados no toque */
+.c1,.c2,.c3,.c5,.c6{background:light-dark(#1b1b1e,#1f2023);color:#f3f3f1;box-shadow:inset 0 0 0 1px light-dark(transparent,#2e2f33);transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .35s,color .35s,box-shadow .35s}
+.card:not(.more) svg{stroke:var(--acc);transition:stroke .35s}
+.card .badge{background:var(--acc);color:var(--on);transition:background-color .35s,color .35s}
+.card.sel:not(.more){background:var(--acc);color:var(--on);box-shadow:none}
+.card.sel:not(.more) svg{stroke:var(--on)}
+.card.sel:not(.more) .badge{background:var(--on);color:var(--acc)}
+@media(hover:hover){
+  .card:not(.more):hover{background:var(--acc);color:var(--on);box-shadow:none}
+  .card:not(.more):hover svg{stroke:var(--on)}
+  .card:not(.more):hover .badge{background:var(--on);color:var(--acc)}
+}
 /* Card do GitHub: com número par de projetos ocupa a linha toda (faixa);
    com número ímpar divide a última linha com o último projeto */
 .more{grid-column:1/-1;min-height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;background:var(--soft);color:var(--ink);border:2px dashed var(--line)}
@@ -272,7 +277,7 @@ nav .lang{display:none}
 
 /* ---------- formação ---------- */
 .edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);margin-top:clamp(28px,4vw,48px)}
-.school{border-radius:20px;padding:28px;background:var(--vi);color:#0e0e0f;display:flex;flex-direction:column;gap:10px;min-height:280px}
+.school{border-radius:20px;padding:28px;background:var(--vi);color:var(--on);display:flex;flex-direction:column;gap:10px;min-height:280px}
 .school .k{font-size:13px}
 .school h3{font-size:clamp(26px,2.6vw,34px);text-transform:uppercase}
 .school .big{margin-top:auto;font:900 clamp(56px,6vw,84px)/.85 "Geist",sans-serif;letter-spacing:-.06em}
@@ -280,23 +285,43 @@ nav .lang{display:none}
 .courses li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .courses b{font-weight:600;font-size:17px;letter-spacing:-.01em}
 .courses span{font-size:13px;color:var(--mute);text-align:right;flex:none;max-width:45%}
-.courses .on{background:var(--ye);padding:2px 8px;border-radius:6px;color:#0e0e0f}
+.courses .on{background:var(--ye);padding:2px 8px;border-radius:6px;color:var(--on)}
 @media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- contato ---------- */
-.contact{background:var(--or);color:#0e0e0f}
+.contact{background:var(--or);color:var(--on)}
 .contact h2{font-size:clamp(40px,8vw,112px);line-height:.85}
 .contact .lead{margin-top:24px;font-size:clamp(18px,1.7vw,22px);max-width:28em}
-.mailrow{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px;margin-top:clamp(32px,5vw,56px);padding:clamp(18px,2.4vw,28px) 0;border-block:2px solid #0e0e0f}
+.mailrow{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px;margin-top:clamp(32px,5vw,56px);padding:clamp(18px,2.4vw,28px) 0;border-block:2px solid var(--on)}
 .mail{display:block;text-decoration:none;font:800 clamp(26px,5vw,68px)/1 "Geist",sans-serif;letter-spacing:-.05em;overflow-wrap:anywhere;transition:translate .3s}
 .mail:hover,.mail:focus-visible{translate:12px 0;outline:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 .mail small{display:block;font:500 13px "Geist Mono",monospace;letter-spacing:0;margin-bottom:10px}
 .clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.contact .btn{border-color:rgb(14 14 15/.35);color:#0e0e0f}
-.contact .btn:hover,.contact .btn:focus-visible{background:#0e0e0f;color:var(--or)}
-.contact .alt{color:rgb(14 14 15/.7)}
-.contact .alt:hover,.contact .alt:focus-visible{color:#0e0e0f}
-footer{background:#0e0e0f;color:#a9a9a9;padding:22px var(--gut);font-size:13px}
+.contact .btn{border-color:color-mix(in srgb,var(--on) 35%,transparent);color:var(--on)}
+.contact .btn:hover,.contact .btn:focus-visible{background:var(--on);color:var(--or)}
+.contact .alt{color:color-mix(in srgb,var(--on) 70%,transparent)}
+.contact .alt:hover,.contact .alt:focus-visible{color:var(--on)}
+footer{background:#141513;color:#a9a9a9;padding:22px var(--gut);font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 footer a{text-decoration:none}
 footer a:hover,footer a:focus-visible{color:#fff}
+
+/* ---------- WhatsApp: botão flutuante e linha no contato ---------- */
+.warow{margin-top:0;border-top:0}
+.wa-fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:0;height:58px;min-width:58px;padding:0 17px;border-radius:999px;background:var(--acc);color:var(--on);text-decoration:none;font:600 15px "Geist",sans-serif;letter-spacing:-.01em;box-shadow:0 0 0 3px var(--bg),0 14px 30px -10px rgb(0 0 0/.45);transition:gap .3s cubic-bezier(.16,1,.3,1),translate .3s cubic-bezier(.16,1,.3,1);animation:waIn .6s cubic-bezier(.34,1.56,.64,1) .8s both;-webkit-tap-highlight-color:transparent}
+.wa-fab svg{width:24px;height:24px;flex:none}
+.wa-fab span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s cubic-bezier(.16,1,.3,1)}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:waPulse 2.4s ease-out 1.8s 3}
+@media(hover:hover){.wa-fab:hover{gap:10px;translate:0 -2px}.wa-fab:hover span{max-width:160px}}
+.wa-fab:focus-visible{gap:10px;outline:2px solid var(--ink);outline-offset:4px}
+.wa-fab:focus-visible span{max-width:160px}
+@keyframes waIn{from{opacity:0;transform:translateY(24px) scale(.7)}}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+@media(prefers-reduced-motion:reduce){.wa-fab,.wa-fab::before{animation:none}}
+@media print{.wa-fab{display:none}}
+.wa-fab{transition:gap .3s cubic-bezier(.16,1,.3,1),translate .3s cubic-bezier(.16,1,.3,1),opacity .3s}
+.wa-fab.away{opacity:0;translate:0 24px;pointer-events:none}
+/* Tamanho do botão do WhatsApp: menor no PC, um pouco menor no celular */
+.wa-fab{height:48px;min-width:48px;padding:0 14px;font-size:14px}
+.wa-fab svg{width:20px;height:20px}
+@media(max-width:700px){.wa-fab{height:52px;min-width:52px;padding:0 15px}.wa-fab svg{width:22px;height:22px}}
