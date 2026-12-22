@@ -17,11 +17,13 @@ p{margin:0;text-wrap:pretty}
 a{color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
-::-webkit-scrollbar{width:10px;height:10px}
+/* Barra de rolagem da página: trilho com cor própria, para não parecer uma margem ao lado das faixas coloridas */
+::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:99px;border:3px solid var(--bg)}
-::-webkit-scrollbar-thumb:hover{background:var(--thumbh)}
-@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:var(--thumb) transparent}}
+html::-webkit-scrollbar-track{background:var(--soft);box-shadow:inset 1px 0 0 var(--line)}
+::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--thumbh);background-clip:padding-box}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:var(--thumb) var(--soft)}}
 
 /* ---------- animações ---------- */
 /* Nome do hero: sobe ao carregar, só com CSS */
